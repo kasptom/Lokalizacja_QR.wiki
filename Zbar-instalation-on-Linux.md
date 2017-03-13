@@ -1,0 +1,1 @@
+sudo apt-get install zbar-tools zbar-dbg libzbar-dev 
