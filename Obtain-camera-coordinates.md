@@ -3,8 +3,6 @@ Using [cv2.solvePnP()](http://docs.opencv.org/3.0-beta/modules/calib3d/doc/camer
 Then for later calculations we need to obtain rotation matrix from r_vec. To do it we use [cv2.Rodrigues()](http://docs.opencv.org/3.0-beta/modules/calib3d/doc/camera_calibration_and_3d_reconstruction.html#rodrigues) function.
 Then we calculate: 
 
-![](http://quicklatex.com/cache3/0e/ql_04f5128cf617f1c15d1a0b74fdbf440e_l3.png)
+![](http://quicklatex.com/cache3/7f/ql_678df74d55d4db00c42af768b7abc57f_l3.png)
 
 to obtain coordinates of the camera
-
-https://math.stackexchange.com/questions/82602/how-to-find-camera-position-and-rotation-from-a-4x4-matrix
