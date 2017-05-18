@@ -165,7 +165,7 @@ Try to use
 ```
 sudo apt-get install libzbar-dev
 ```
-Otherwise u can install packages manually from:
+Otherwise you can install packages manually from:
 https://packages.debian.org/jessie/armhf/libzbar0/download 
 https://packages.debian.org/jessie/armhf/libc6/download
 
