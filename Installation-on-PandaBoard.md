@@ -107,4 +107,80 @@ scp -r armhf_install <username>@<ip_address_of_your_panda_board>:
 (remember about the colon (`:`) at the end of the command)
 After this command you should find armhf_install directory in <username> home directory of your PandaBoard.
 
-### 2. On your PandaBoard //TODO
+### 2. On your PandaBoard
+#### 2.1 Copy cross-compiled files
+`lib/` and `include/` to `/usr/` directory (requires `sudo`)
+#### 2.2 Install basic packages
+```
+sudo apt-get install build-essential cmake pkg-config
+```
+#### 2.3 Install libraries used by OpenCV for image and video processing
+```
+sudo apt-get install libjpeg8-dev libtiff5-dev libjasper-dev libpng++-dev
+```
+```
+sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
+sudo apt-get install libxvidcore-dev libx264-dev
+```
+#### 2.4 Install libraries used for better calculation performace
+```
+sudo apt-get install libatlas-base-dev gfortran
+```
+#### 2.5 Install python dev headers and pip installation tool
+```
+sudo apt-get install python2.7-dev python3.5-dev
+sudo apt-get install pip
+```
+#### 2.6 Install and configure virtualenvwrapper 
+```
+sudo pip install virtualenv virtualenvwrapper
+sudo rm -rf ~/get-pip.py ~/.cache/pip
+```
+Append to your ~/.bashrc file the following lines:
+>\#virtualenv and virtualenvwrapper <br/>
+export WORKON_HOME=$HOME/.virtualenvs <br/>
+source /usr/local/bin/virtualenvwrapper.sh <br/>
+
+You can do it with the following commands:
+```
+echo -e "\n# virtualenv and virtualenvwrapper" >> ~/.bashrc
+echo "export WORKON_HOME=$HOME/.virtualenvs" >> ~/.bashrc
+echo "source /usr/local/bin/virtualenvwrapper.sh" >> ~/.bashrc
+```
+Refresh your configuration
+```
+source ~\.bashrc
+```
+
+Create `cv` virtual environment for python use the second command if the first fails:
+```
+mkvirtualenv cv
+```
+```
+mkvirtualenv cv -p python2
+```
+
+#### 2.7 Install `libzbar-dev` and `libc6`
+Try to use
+```
+sudo apt-get install libzbar-dev
+```
+Otherwise u can install packages manually from:
+https://packages.debian.org/jessie/armhf/libzbar0/download 
+https://packages.debian.org/jessie/armhf/libc6/download
+
+Install `zbar` and `image` packages for python:
+```
+pip install zbar
+pip install image
+```
+Install a patch connected with [the issue](http://stackoverflow.com/questions/21612908/zbar-python-crashes-on-import-osx-10-9-1) with `Zbar` on `armhf` architecture:
+```
+pip install git+https://github.com/npinchot/zbar.git
+```
+#### 2.8 Setup your camera:
+For this project we use `logitech c930e` camera
+
+Hints:
+* Make sure that you (the user) is in `video` group, see [this link](https://ubuntuforums.org/showthread.php?t=1058495).
+* You can check if camera works but you have no permission by [taking the picture](https://askubuntu.com/questions/106770/take-a-picture-from-terminal) with super user (`sudo`) privileges.
