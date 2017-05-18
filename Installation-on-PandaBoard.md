@@ -160,6 +160,11 @@ mkvirtualenv cv
 mkvirtualenv cv -p python2
 ```
 
+Make a link to `cv2.so` in your `cv` virtual environment:
+```
+ln -s /usr/lib/python2.7/site-packages/cv2.so ~/.virtualenvs/cv/lib/python2.7/site-packages/cv2.so
+```
+
 #### 2.7 Install `libzbar-dev` and `libc6`
 Try to use
 ```
