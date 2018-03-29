@@ -65,7 +65,7 @@ rm -r libpython2.7_2.7.9-2_armhf*
 4) Run cmake with the proper settings:
 ```
 cmake -D CMAKE_BUILD_TYPE=RELEASE \
-    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_INSTALL_PREFIX=./armhf_install \
     -D INSTALL_PYTHON_EXAMPLES=OFF \
     -D INSTALL_C_EXAMPLES=OFF \
     -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules \
