@@ -109,7 +109,8 @@ After this command you should find armhf_install directory in <username> home di
 
 ### 2. On your PandaBoard
 #### 2.1 Copy cross-compiled files
-`lib/` and `include/` to `/usr/` directory (requires `sudo`)
+`lib/` and `include/` to `/usr/` directory, `share/OpenCV/` to `/usr/share/` (requires `sudo`)
+
 #### 2.2 Install basic packages
 ```
 sudo apt-get install build-essential cmake pkg-config
