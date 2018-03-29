@@ -100,7 +100,9 @@ It may take several minutes.
 make install
 ```
 
-7) In your `armhf_build` you should find `armhf_install` directory. Copy it to your PandaBoard, e.g. by using scp command:
+7) Modify `armhf_build/armhf_install/lib/pkgconfig/opencv.pc` file (correct paths so that `lib/`, `include/` and `share/` directories have the correct paths.
+
+8) Copy `armhf_install` directory to your PandaBoard, e.g. by using scp command:
 ```
 scp -r armhf_install <username>@<ip_address_of_your_panda_board>:
 ```
